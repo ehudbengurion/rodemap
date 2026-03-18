@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מפת דרכים: התפתחות הקהילה הלומדת</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #2563eb;
+            --accent-orange: #f59e0b;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+
+        .step-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .step-card:hover:not(.active-step) {
+            transform: translateX(-8px);
+            background-color: #ffffff;
+        }
+
+        .active-step {
+            border-right: 6px solid var(--primary-blue);
+            background-color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .roadmap-line {
+            position: absolute;
+            right: 2.25rem;
+            top: 2rem;
+            bottom: 2rem;
+            width: 3px;
+            background: repeating-linear-gradient(
+                to bottom,
+                #cbd5e1,
+                #cbd5e1 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            z-index: 0;
+        }
+
+        @media (max-width: 1024px) {
+            .roadmap-line { display: none; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 text-slate-800">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-right mb-12">
+            <h1 class="text-4xl font-extrabold text-slate-900 mb-3">מפת הדרכים של הקהילה</h1>
+            <div class="h-1 w-32 bg-blue-600 rounded-full mb-4"></div>
+            <p class="text-xl text-slate-600 leading-relaxed">תהליך התפתחות מקצועי: מגיבוש וסערה, דרך פיתוח וחניכה, ועד לאשרור הפרקטיקה.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Roadmap Navigation -->
+            <div class="lg:col-span-5 relative space-y-4">
+                <div class="roadmap-line"></div>
+                
+                <!-- Step 1 -->
+                <div id="step1" onclick="showStep(1)" class="step-card active-step p-5 rounded-xl border border-slate-200 bg-white/70 cursor-pointer z-10">
+                    <div class="flex items-center gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold shadow-lg">1</span>
+                        <div>
+                            <h3 class="font-bold text-lg">כיוון כללי וחוסר בהירות</h3>
+                            <p class="text-sm text-slate-500">הגדרת קהילה ומטרות ראשוניות</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step2" onclick="showStep(2)" class="step-card p-5 rounded-xl border border-slate-200 bg-white/70 cursor-pointer z-10">
+                    <div class="flex items-center gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold shadow-lg">2</span>
+                        <div>
+                            <h3 class="font-bold text-lg">סערה והכלה</h3>
+                            <p class="text-sm text-slate-500">התמודדות עם ערעור וקונפליקט</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step3" onclick="showStep(3)" class="step-card p-5 rounded-xl border border-slate-200 bg-white/70 cursor-pointer z-10">
+                    <div class="flex items-center gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center font-bold shadow-lg">3</span>
+                        <div>
+                            <h3 class="font-bold text-lg">קונקרטיזציה</h3>
+                            <p class="text-sm text-slate-500">פיתוח יחידות ב-3 רמות</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div id="step4" onclick="showStep(4)" class="step-card p-5 rounded-xl border border-slate-200 bg-white/70 cursor-pointer z-10">
+                    <div class="flex items-center gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold shadow-lg">4</span>
+                        <div>
+                            <h3 class="font-bold text-lg">הפיצול והחונכות הסוקרטית</h3>
+                            <p class="text-sm text-slate-500">התמקצעות דרך דיאלוג וחקר</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div id="step5" onclick="showStep(5)" class="step-card p-5 rounded-xl border border-slate-200 bg-white/70 cursor-pointer z-10">
+                    <div class="flex items-center gap-4">
+                        <span class="flex-shrink-0 w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold shadow-lg">5</span>
+                        <div>
+                            <h3 class="font-bold text-lg">אשרור וחזרה למסלול</h3>
+                            <p class="text-sm text-slate-500">חזרה למסלול חקר הפרקטיקה</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="lg:col-span-7">
+                <div class="bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-slate-100 min-h-[520px] relative overflow-hidden" id="content-display">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const stepsData = {
+            1: {
+                title: "כיוון כללי וחוסר בהירות",
+                subtitle: "שלב הגיבוש הראשוני",
+                description: "בשלב זה הקהילה נמצאת בתחילת דרכה. המטרות עדיין אינן מגובשות לחלוטין, וישנה תחושה של אי-ודאות לגבי התוצרים והתהליך.",
+                milestones: ["הגדרת הממושג 'קהילה לומדת'", "גיבוש מטרות ראשוניות", "יצירת שפה משותפת ראשונית"],
+                action: "יצירת מסגרת עבודה גמישה המאפשרת לחברים לבטא את הציפיות שלהם.",
+                color: "slate",
+                icon: "📍"
+            },
+            2: {
+                title: "סערה והכלה",
+                subtitle: "ניהול התנגדויות וערעור",
+                description: "השלב שבו התפיסות החדשות פוגשות את המציאות בשטח. עולים סימני שאלה, קונפליקטים ותחושת ערעור על הסמכות והדרך.",
+                milestones: ["מתן מקום לביטוי התנגדויות", "הכלה רגשית של חברי הקהילה", "הכרה בפערים הפדגוגיים"],
+                action: "הקשבה פעילה ודיון פתוח בערעור מבלי להיבהל ממנו.",
+                color: "orange",
+                icon: "⛈️"
+            },
+            3: {
+                title: "קונקרטיזציה",
+                subtitle: "תוצרים והטמעה ראשונית",
+                description: "הפיכת הידע התאורטי והחקר ליחידות הוראה מעשיות. זהו שלב התוצרים שבו המורים מתחילים 'לגעת' בחומר ולהוריד אותו לשטח.",
+                milestones: ["פיתוח יחידות הוראה ב-3 רמות", "יצירת כלים פרקטיים ליישום", "התאמת תוכן למנעד רחב של תלמידים"],
+                action: "יצירת מאגר תוצרים נגיש ואיכותי הנותן מענה מוחשי לצורך בכיתה.",
+                color: "green",
+                icon: "💎"
+            },
+            4: {
+                title: "הפיצול והחונכות הסוקרטית",
+                subtitle: "העמקה והתמקצעות",
+                description: "מעבר לשיח עומק המבוסס על שאילת שאלות. 'הפיצול' מאפשר עבודה בקבוצות קטנות יותר או ברמות שונות, תוך שימוש במודל חונכות המעודד חשיבה ביקורתית.",
+                milestones: ["יישום מודל חונכות סוקרטית", "פיצול לקבוצות עבודה ממוקדות", "חשיפת תפיסות עולם סמויות"],
+                action: "עידוד שאלות שמערערות על המובן מאליו במקום לתת תשובות מוכנות.",
+                color: "purple",
+                icon: "🤝"
+            },
+            5: {
+                title: "אשרור וחזרה למסלול",
+                subtitle: "מיקוד סופי בחקר הפרקטיקה",
+                description: "לאחר תהליך הפיתוח והחניכה, הקהילה מאשררת את הפרקטיקה החדשה. זהו שלב של התייצבות והפיכת השיטה לחלק אינטגרלי מההוראה.",
+                milestones: ["אישרור המטרות והישגי הקהילה", "חזרה למסלול חקר הפרקטיקה כשיגרה", "חיבור מחדש לצורך המקצועי המזוקק"],
+                action: "הפיכת הלמידה והחקר ל'מצב קיים' (Default) בפרקטיקה היומיומית.",
+                color: "blue",
+                icon: "🛤️"
+            }
+        };
+
+        function showStep(num) {
+            document.querySelectorAll('.step-card').forEach(el => el.classList.remove('active-step'));
+            document.getElementById(`step${num}`).classList.add('active-step');
+
+            const data = stepsData[num];
+            const contentDisplay = document.getElementById('content-display');
+            
+            const colorMap = {
+                slate: 'slate-800',
+                orange: 'orange-500',
+                blue: 'blue-600',
+                purple: 'purple-600',
+                green: 'green-600'
+            };
+
+            contentDisplay.innerHTML = `
+                <div class="fade-in space-y-6">
+                    <div>
+                        <span class="text-sm font-bold text-${colorMap[data.color]} uppercase tracking-wider">${data.subtitle}</span>
+                        <h2 class="text-3xl font-bold text-slate-900 mt-1 flex items-center gap-3">
+                            <span>${data.icon}</span> ${data.title}
+                        </h2>
+                    </div>
+                    
+                    <p class="text-xl text-slate-700 leading-relaxed border-r-4 border-${colorMap[data.color]} pr-4">
+                        ${data.description}
+                    </p>
+                    
+                    <div class="grid gap-6 mt-8">
+                        <div class="bg-slate-50 p-6 rounded-2xl">
+                            <h4 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                אבני דרך מרכזיות:
+                            </h4>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${data.milestones.map(m => `
+                                    <li class="flex items-center gap-2 text-slate-700">
+                                        <div class="w-2 h-2 rounded-full bg-${colorMap[data.color]}"></div>
+                                        ${m}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-white border-2 border-dashed border-${colorMap[data.color]}/30 p-6 rounded-2xl">
+                            <h4 class="font-bold text-${colorMap[data.color]} mb-2">פעולה נדרשת:</h4>
+                            <p class="text-lg text-slate-800">${data.action}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.onload = () => showStep(1);
+    </script>
+</body>
+</html>
